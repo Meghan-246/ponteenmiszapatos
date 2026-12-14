@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponte en Mis Zapatos — Proyecto de Empatía y Convivencia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div>
+                <div class="brand-box">
+                    <span class="brand-tag">Convivencia Escolar</span>
+                    <a href="{{ url_for('inicio') }}" class="brand-title">Ponte en Mis Zapatos</a>
+                    <p class="brand-sub">Comprender la historia del otro antes de juzgar.</p>
+                </div>
+
+                <nav class="side-nav">
+                    <a href="{{ url_for('inicio') }}" class="{% if active == 'inicio' %}active{% endif %}">
+                        <span class="nav-num">01</span> Inicio y Fundamento
+                    </a>
+                    <a href="{{ url_for('perspectivas') }}" class="{% if active == 'perspectivas' %}active{% endif %}">
+                        <span class="nav-num">02</span> Miradas y Contextos
+                    </a>
+                    <a href="{{ url_for('acciones') }}" class="{% if active == 'acciones' %}active{% endif %}">
+                        <span class="nav-num">03</span> Práctica Empática
+                    </a>
+                    <a href="{{ url_for('compromiso') }}" class="{% if active == 'compromiso' %}active{% endif %}">
+                        <span class="nav-num">04</span> Mural de Compromisos
+                    </a>
+                    <a href="{{ url_for('english') }}" class="{% if active == 'english' %}active{% endif %}">
+                        <span class="nav-num">05</span> English Section
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <p><strong>Proyecto Escolar 2026</strong></p>
+                <p>Desarrollado en Python &amp; Flask</p>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for msg in messages %}
+                        <div class="alert-flash">{{ msg }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

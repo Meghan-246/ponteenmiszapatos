@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="page-header">
+    <span class="eyebrow">Sección 04 · Participación Activa</span>
+    <h1>Mural de Compromisos por una Convivencia Empática</h1>
+    <p>
+        El cambio en una escuela comienza cuando cada estudiante asume una responsabilidad personal. Registra tu compromiso para construir un grupo libre de burlas y exclusión.
+    </p>
+</header>
+
+{% if ultimo %}
+<div class="certificado-box">
+    <span class="eyebrow">Constancia de Compromiso Registrada</span>
+    <h2 style="font-size: 1.4rem; color: var(--navy-900); margin-bottom: 0.4rem;">{{ ultimo.nombre }} — Grupo {{ ultimo.grupo }}</h2>
+    <p style="margin-bottom: 0.4rem;"><strong>Línea de acción:</strong> {{ ultimo.accion }}</p>
+    <p style="font-style: italic; color: var(--slate-700);">“{{ ultimo.mensaje }}”</p>
+    <small style="display:block; margin-top:0.5rem; color: var(--slate-500);">Registrado el {{ ultimo.fecha }}</small>
+</div>
+{% endif %}
+
+<div class="split-2">
+    <section class="section-block">
+        <h2>Firma tu Compromiso</h2>
+        <p class="lead-text">Completa los datos para sumar tu promesa al mural colectivo:</p>
+        <form method="POST" action="{{ url_for('compromiso') }}">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Ej. Sofía Hernández">
+
+            <label for="grupo">Grado y grupo</label>
+            <input type="text" id="grupo" name="grupo" required placeholder="Ej. 3-I">
+
+            <label for="accion">Compromiso principal</label>
+            <select id="accion" name="accion" required>
+                <option value="Escucha activa sin prejuicios">Escucha activa sin prejuicios</option>
+                <option value="Inclusión en equipos y actividades">Inclusión en equipos y actividades</option>
+                <option value="Cero burlas ni difusión digital">Cero burlas ni difusión digital</option>
+                <option value="Acompañamiento y solicitud de ayuda">Acompañamiento y solicitud de ayuda</option>
+            </select>
+
+            <label for="mensaje">Redacta tu compromiso personal</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Me comprometo a ponerme en los zapatos de mis compañeros y actuar con respeto..."></textarea>
+
+            <button type="submit" class="btn">Registrar en el Mural</button>
+        </form>
+    </section>
+
+    <section class="section-block">
+        <h2>Compromisos Firmados ({{ compromisos|length }})</h2>
+        <p class="lead-text">Testimonios de estudiantes que decidieron actuar con empatía:</p>
+        {% for c in compromisos %}
+            <div class="feed-item">
+                <strong>{{ c.nombre }}</strong> · <span style="color: var(--cobalt-600); font-weight: 700;">{{ c.grupo }}</span>
+                <div style="font-size: 0.83rem; font-weight: 700; color: var(--navy-800); margin-top: 0.2rem;">{{ c.accion }}</div>
+                <p style="margin-top: 0.35rem; color: var(--slate-700);">“{{ c.mensaje }}”</p>
+                <small style="color: var(--slate-500);">{{ c.fecha }}</small>
+            </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

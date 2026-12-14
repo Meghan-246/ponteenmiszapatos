@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="page-header">
+    <span class="eyebrow">Sección 03 · Herramientas de Convivencia</span>
+    <h1>Práctica Empática: Del Prejuicio a la Comprensión</h1>
+    <p>
+        La empatía no es solo una buena intención: se ejercita cambiando la forma en que hablamos, respondemos ante los conflictos y acompañamos a nuestros compañeros en el día a día.
+    </p>
+</header>
+
+<section class="section-block">
+    <h2>Traductor de Frases Cotidianas a Respuestas Empáticas</h2>
+    <p class="lead-text">
+        Muchas expresiones que usamos por costumbre minimizan lo que siente la otra persona. Observa cómo cambia la convivencia cuando reformulamos nuestra respuesta:
+    </p>
+
+    {% for c in comparativas %}
+    <div class="translator-row">
+        <div class="translator-grid">
+            <div class="t-col t-col-1">
+                <strong style="display:block; font-size:0.78rem; text-transform:uppercase; color:#475569; margin-bottom:0.3rem;">1. Frase habitual sin filtro</strong>
+                <p>{{ c.frase_comun }}</p>
+            </div>
+            <div class="t-col t-col-2">
+                <strong style="display:block; font-size:0.78rem; text-transform:uppercase; color:var(--cobalt-700); margin-bottom:0.3rem;">2. Si estuvieras en sus zapatos</strong>
+                <p>{{ c.en_sus_zapatos }}</p>
+            </div>
+            <div class="t-col t-col-3">
+                <strong style="display:block; font-size:0.78rem; text-transform:uppercase; color:var(--navy-900); margin-bottom:0.3rem;">3. Respuesta con empatía</strong>
+                <p><strong>{{ c.respuesta_empatica }}</strong></p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+
+<section class="section-block">
+    <h2>Autoevaluación de Hábitos Empáticos en la Escuela</h2>
+    <p class="lead-text">
+        Selecciona las acciones que ya pones en práctica de forma constante en tu salón y calcula tu nivel de compromiso diario:
+    </p>
+
+    <form method="POST" action="{{ url_for('acciones') }}">
+        {% for h in lista_habitos %}
+        <label class="check-row">
+            <input type="checkbox" name="habitos" value="{{ h }}" {% if h in marcados %}checked{% endif %}>
+            <span>{{ h }}</span>
+        </label>
+        {% endfor %}
+        <div style="margin-top: 1rem;">
+            <button type="submit" class="btn">Evaluar mis Hábitos</button>
+        </div>
+    </form>
+
+    {% if porcentaje is not none %}
+    <div class="certificado-box" style="margin-top: 1.4rem; margin-bottom: 0;">
+        <span class="eyebrow">Resultado de Autoevaluación</span>
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.4rem;">Practicas el {{ porcentaje }}% de los hábitos empáticos ({{ marcados|length }} de {{ lista_habitos|length }})</h3>
+        <p style="color: var(--slate-700);">
+            Cada hábito que incorporas ayuda a prevenir el acoso escolar y convierte tu aula en un espacio más justo y solidario.
+        </p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="page-header">
+    <span class="eyebrow">Sección 01 · Marco Conceptual</span>
+    <h1>Ponte en Mis Zapatos: La Empatía como Base de la Convivencia</h1>
+    <p>
+        En la vida diaria escolar convivimos con decenas de compañeros cuyas historias familiares, preocupaciones y emociones no siempre son visibles. Ponerse en los zapatos del otro significa suspender el juicio inmediato y preguntarnos qué está viviendo esa persona antes de opinar, reírnos o excluirla.
+    </p>
+</header>
+
+<div class="quote-banner">
+    <blockquote>“La empatía no consiste en sentir lástima por alguien, sino en tener la capacidad de mirar el mundo desde su ventana y actuar con responsabilidad.”</blockquote>
+    <span>Principio central del proyecto · Cultura de Paz y Respeto Escolar</span>
+</div>
+
+<div class="cols-3">
+    <article class="pillar-card">
+        <div class="pillar-num">I</div>
+        <h3>Reconocer lo Invisible</h3>
+        <p>
+            Muchas conductas que etiquetamos rápidamente como timidez, distracción o mal carácter son en realidad respuestas ante la presión académica, problemas en casa o miedo al rechazo grupal.
+        </p>
+    </article>
+
+    <article class="pillar-card">
+        <div class="pillar-num">II</div>
+        <h3>Cambiar de Perspectiva</h3>
+        <p>
+            Antes de compartir un comentario, un apodo o una imagen en redes sociales, detenernos a imaginar cómo se sentiría recibir ese mismo trato transforma por completo nuestras decisiones.
+        </p>
+    </article>
+
+    <article class="pillar-card">
+        <div class="pillar-num">III</div>
+        <h3>Intervenir con Respeto</h3>
+        <p>
+            La empatía real se demuestra con hechos: integrar a quien trabaja solo, frenar las burlas colectivas y acompañar a quien necesita ser escuchado sin juzgarlo.
+        </p>
+    </article>
+</div>
+
+<section class="section-block">
+    <h2>¿Por qué importa en nuestra escuela?</h2>
+    <p class="lead-text">
+        El acoso escolar y la exclusión no siempre comienzan con agresiones físicas; con frecuencia nacen de comentarios normalizados, rumores en grupos de mensajería o indiferencia frente al aislamiento de un compañero. Cuando un grupo desarrolla empatía activa, desaparece el público que celebra la burla y se fortalece un entorno donde cada estudiante puede expresarse con seguridad.
+    </p>
+</section>
+
+<div class="equal-2">
+    <section class="section-block">
+        <h2>Buzón: “Si estuvieras en mis zapatos...”</h2>
+        <p class="lead-text">
+            Este espacio permite compartir de manera respetuosa (y anónima si lo prefieres) una situación cotidiana donde te gustaría que tus compañeros mostraran mayor comprensión.
+        </p>
+        <form method="POST" action="{{ url_for('inicio') }}">
+            <label for="alias">Nombre o seudónimo (opcional)</label>
+            <input type="text" id="alias" name="alias" placeholder="Ej. Estudiante de 3° o Anónimo">
+
+            <label for="situacion">Describe tu experiencia o reflexión</label>
+            <textarea id="situacion" name="situacion" rows="4" required placeholder="Ej. Cuando me cuesta trabajo exponer frente al salón no es falta de interés, me pongo muy nervioso y agradezco cuando el grupo escucha con respeto..."></textarea>
+
+            <button type="submit" class="btn">Publicar Testimonio</button>
+        </form>
+    </section>
+
+    <section class="section-block">
+        <h2>Experiencias Compartidas por el Grupo</h2>
+        <p class="lead-text">
+            Leer las vivencias de otros estudiantes nos ayuda a descubrir realidades distintas dentro del mismo salón.
+        </p>
+        {% if historias %}
+            {% for h in historias %}
+                <div class="feed-item">
+                    <strong>{{ h.alias }}</strong> <span style="font-size: 0.82rem; color: var(--slate-500);">· {{ h.fecha }}</span>
+                    <p style="margin-top: 0.35rem; color: var(--slate-700);">“{{ h.situacion }}”</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: var(--slate-500);">Aún no hay testimonios registrados. Sé el primero en compartir una perspectiva.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

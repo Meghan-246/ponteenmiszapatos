@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="page-header">
+    <span class="eyebrow">Sección 02 · Análisis de Realidades</span>
+    <h1>Miradas y Contextos: Lo que se Ve vs. Lo que se Vive</h1>
+    <p>
+        A menudo juzgamos las acciones de los demás únicamente por lo que observamos en la superficie. Selecciona un ámbito escolar para contrastar la apariencia externa con lo que ocurre realmente en los zapatos de cada estudiante.
+    </p>
+</header>
+
+<div class="filter-bar">
+    <a href="{{ url_for('perspectivas', cat='todas') }}" class="btn {% if cat_actual != 'todas' %}btn-outline{% endif %}">Todas las situaciones</a>
+    <a href="{{ url_for('perspectivas', cat='aula') }}" class="btn {% if cat_actual != 'aula' %}btn-outline{% endif %}">Dinámica en el Aula</a>
+    <a href="{{ url_for('perspectivas', cat='digital') }}" class="btn {% if cat_actual != 'digital' %}btn-outline{% endif %}">Entorno Digital y Redes</a>
+    <a href="{{ url_for('perspectivas', cat='emocional') }}" class="btn {% if cat_actual != 'emocional' %}btn-outline{% endif %}">Contexto Personal</a>
+</div>
+
+{% for t in tarjetas %}
+<article class="contrast-card">
+    <div class="contrast-header">
+        <span class="pill-cat">{{ t.etiqueta }}</span>
+        <h2 style="font-size: 1.25rem; color: var(--navy-900);">{{ t.titulo }}</h2>
+    </div>
+
+    <div class="box-surface">
+        <strong style="display:block; color: var(--slate-500); font-size: 0.82rem; text-transform: uppercase; margin-bottom: 0.35rem;">Lo que se percibe desde afuera</strong>
+        <p style="color: var(--slate-700);">{{ t.apariencia }}</p>
+    </div>
+
+    <div class="box-shoes">
+        <strong style="display:block; color: var(--cobalt-700); font-size: 0.82rem; text-transform: uppercase; margin-bottom: 0.35rem;">Lo que ocurre en sus zapatos</strong>
+        <p style="color: var(--navy-900);">{{ t.realidad }}</p>
+    </div>
+
+    <div class="box-action">
+        <strong>Acción empática recomendada:</strong> {{ t.accion }}
+    </div>
+</article>
+{% endfor %}
+{% endblock %}
